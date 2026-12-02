@@ -1,0 +1,17 @@
+name: on_issue_labeled
+on:
+  issues:
+    types: [labeled]
+jobs:
+  develop:
+    if: github.event.label.name == 'agent-ready'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      packages: read
+    uses: binary-bulls-org/software-factory-poc/.github/workflows/agent_developer.yml@main
+    with:
+      issue_number: ${{ github.event.issue.number }}
+      hermes_model: ${{ vars.HERMES_MODEL }}
+    secrets: inherit
