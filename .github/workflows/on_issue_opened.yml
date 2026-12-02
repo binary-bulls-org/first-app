@@ -1,0 +1,17 @@
+name: on_issue_opened
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  comment:
+    permissions:
+      contents: read
+      issues: write
+      packages: read
+    uses: binary-bulls-org/software-factory-poc/.github/workflows/agent_issue_commenter.yml@main
+    with:
+      issue_number: ${{ github.event.issue.number }}
+      hermes_model: ${{ vars.HERMES_MODEL }}
+    secrets: inherit
